@@ -59,33 +59,34 @@ Sideboard
       text: `
 4 Ancient Tomb
 2 Atraxa, Grand Unifier
-4 Chalice of the Void
+4 Brainstorm
 3 Chrome Mox
-2 City of Traitors
+1 City of Traitors
 1 Cruel Reality
 1 Curse of Death's Hold
 4 Curse of Misfortunes
-4 Defense Grid
 4 Flooded Strand
+4 Force of Will
 4 Herald of Amity
-3 Impulse
-2 Island
+1 Island
 4 Lotus Petal
 1 Mana Confluence
+1 Marsh Flats
 4 Overwhelming Splendor
 1 Plains
+1 Raffine's Tower
 1 Raph & Mikey, Troublemakers
-1 Scroll Rack
 1 Scrubland
 4 Show and Tell
 4 Sink into Stupor
+4 Stock Up
 1 Tundra
 
 SIDEBOARD:
+4 Chalice of the Void
 2 Disruptor Flute
 2 Engineered Explosives
-4 Force of Will
-1 Propaganda
+1 Ratchet Bomb
 4 Rest in Peace
 1 Sanctum Prelate
 1 The Stone Brain
