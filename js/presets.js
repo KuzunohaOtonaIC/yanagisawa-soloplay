@@ -58,7 +58,7 @@ Sideboard
       name: '柳澤流呪術唱専',
       text: `
 4 Ancient Tomb
-2 Atraxa, Grand Unifier
+1 Atraxa, Grand Unifier
 4 Brainstorm
 3 Chrome Mox
 1 City of Traitors
@@ -70,8 +70,8 @@ Sideboard
 4 Herald of Amity
 1 Island
 4 Lotus Petal
-1 Mana Confluence
 1 Marsh Flats
+1 One with the Multiverse
 4 Overwhelming Splendor
 1 Plains
 1 Raffine's Tower
@@ -79,14 +79,15 @@ Sideboard
 1 Scrubland
 4 Show and Tell
 4 Sink into Stupor
+1 Snow-Covered Island
 4 Stock Up
 1 Tundra
 
 SIDEBOARD:
 4 Chalice of the Void
+1 Curse of Exhaustion
 2 Disruptor Flute
 2 Engineered Explosives
-1 Ratchet Bomb
 4 Rest in Peace
 1 Sanctum Prelate
 1 The Stone Brain
