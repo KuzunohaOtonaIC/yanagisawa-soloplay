@@ -408,6 +408,9 @@ button.card {
 }
 .library-list li { border-bottom: 1px solid rgba(255, 255, 255, .1); }
 .lib-row { display: flex; align-items: center; gap: 4px; }
+/* 土地は明るく（フェッチランドで探しやすいように） */
+.library-list li.is-land { background: rgba(255, 255, 255, .16); border-radius: 4px; box-shadow: inset 3px 0 0 #c9b98a; }
+.library-list li.is-land .lib-card .name { font-weight: 600; }
 .library-list li.is-new { background: rgba(243, 210, 122, .25); border-radius: 4px; }
 .lib-card { flex: 1; min-width: 0; }
 .lib-actions { display: flex; gap: 2px; flex: 0 0 auto; opacity: .55; transition: opacity .1s; }

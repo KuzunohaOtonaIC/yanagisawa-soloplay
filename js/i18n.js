@@ -160,7 +160,7 @@
     'battlefield.clickTap': { ja: '（クリックでタップ）', en: '(click to tap)' },
     'battlefield.clickUntap': { ja: '（クリックでアンタップ）', en: '(click to untap)' },
     'pile.hint': { ja: 'ボタンで手札・場・ライブラリーへ', en: 'Use the buttons to move cards to hand, battlefield or library' },
-    'library.hint': { ja: '上から順に表示。カード名のクリックで手札に加えてシャッフル。「上へ」「下へ」で一番上／一番下に移動', en: 'Shown from the top. Click a card name to put it into your hand and shuffle. "Top" / "Bottom" moves a card to the top / bottom.' },
+    'library.hint': { ja: '上から順に表示（土地は明るく表示）。カード名のクリックで手札に加えてシャッフル。「上へ」「下へ」で一番上／一番下に移動', en: 'Shown from the top (lands are highlighted). Click a card name to put it into your hand and shuffle. "Top" / "Bottom" moves a card to the top / bottom.' },
     'library.tutor': { ja: '手札に加えてシャッフル', en: 'Put into hand and shuffle' },
     'draw.label': { ja: 'ドロー', en: 'Draw' },
     'draw.key': { ja: 'D キー', en: 'D key' },

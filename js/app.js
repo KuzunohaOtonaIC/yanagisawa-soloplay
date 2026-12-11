@@ -667,6 +667,7 @@
     const li = h('li', null, h('div', { className: 'lib-row' }, btn,
       h('div', { className: 'lib-actions' },
         libraryButtons(card, { top: index > 0, bottom: index < library.length - 1 }))));
+    if (info && info.category === 'land') li.classList.add('is-land'); // フェッチランドで探しやすいよう、土地は明るく
     if (card.iid === highlight) li.classList.add('is-new');
     return li;
   }
