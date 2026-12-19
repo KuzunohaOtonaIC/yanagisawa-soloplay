@@ -522,6 +522,8 @@
    * 手札のカードがどこかへ動いたら null に戻す（＝ボタンが手札の一番右へ移る）
    */
   let drawAnchor = null;
+  /** ボタンより左で、ライブラリーの上／下へ移して手札から抜けたカードの数。その場所を空けておき、ボタンの位置を保つ */
+  let anchorGaps = 0;
   let toastTimer = null;
   /** カード画像: 'none' | 'ja' | 'en'（開始時に決める） */
   let imageMode = 'none';
@@ -712,12 +714,18 @@
 
     // ドローボタンは手札の一番右のカードの右に置く
     // ドローボタンは手札の一番右。ただし続けて引いている間はその場にとどめ、引いたカードはボタンの右に並べる
-    if (drawAnchor != null && drawAnchor >= game.hand.length) drawAnchor = null;
+    if (drawAnchor != null && drawAnchor > game.hand.length) drawAnchor = game.hand.length;
+    if (drawAnchor != null && drawAnchor === game.hand.length && anchorGaps === 0) drawAnchor = null;
     const tiles = game.hand.map(handTile);
-    if (drawAnchor == null) el.hand.replaceChildren(...tiles, el.drawBtn);
-    else el.hand.replaceChildren(...tiles.slice(0, drawAnchor), el.drawBtn, ...tiles.slice(drawAnchor));
+    if (drawAnchor == null) {
+      el.hand.replaceChildren(...tiles, el.drawBtn);
+    } else {
+      // 抜けたカードの場所は空けておく（見えない枠）
+      const gaps = Array.from({ length: anchorGaps }, () => h('div', { className: 'slot hand-gap' }, h('div', { className: 'slot-card' })));
+      el.hand.replaceChildren(...tiles.slice(0, drawAnchor), ...gaps, el.drawBtn, ...tiles.slice(drawAnchor));
+    }
     // カードの大きさも、続けて引いている間は変えない（ボタンの位置がずれないように）
-    const sizeCount = drawAnchor == null ? game.hand.length : drawAnchor;
+    const sizeCount = drawAnchor == null ? game.hand.length : drawAnchor + anchorGaps;
     el.hand.classList.toggle('compact', sizeCount > COMPACT_HAND);
     el.hand.classList.toggle('mini', sizeCount > MINI_HAND);
     el.drawLeft.textContent = game.library.length ? t('draw.left', { n: game.library.length }) : t('draw.empty');
@@ -755,6 +763,7 @@
   /** 手札のカードがどこかへ動いた：ドローボタンを手札の一番右へ戻す */
   function releaseDrawAnchor() {
     drawAnchor = null;
+    anchorGaps = 0;
   }
 
   function showToast(text) {
@@ -769,8 +778,20 @@
   }
 
   /** 状態を変える操作を実行する。成功したら元に戻せるよう、操作前の状態を記録 */
+  /** 元に戻す用の記録：ゲームの状態とドローボタンの位置 */
+  function snapshot() {
+    return JSON.stringify({ game, drawAnchor, anchorGaps });
+  }
+
+  function restore(saved) {
+    const o = JSON.parse(saved);
+    game = o.game;
+    drawAnchor = o.drawAnchor;
+    anchorGaps = o.anchorGaps || 0;
+  }
+
   function act(fn) {
-    const before = JSON.stringify(game);
+    const before = snapshot();
     const result = fn();
     if (result) {
       history.push(before);
@@ -781,7 +802,7 @@
 
   function onUndo() {
     if (!game || history.length === 0) return;
-    game = JSON.parse(history.pop());
+    restore(history.pop());
     highlight = null;
     renderGame();
     showToast(t('toast.undo'));
@@ -808,7 +829,7 @@
   function onNextTurn() {
     if (!game) return;
     if (!canAct()) return notReadyToast();
-    const before = JSON.stringify(game);
+    const before = snapshot();
     const handBefore = game.hand.length;
     const card = MTG.nextTurn(game);
     history.push(before);
@@ -1012,10 +1033,24 @@
     if (!btn || !game || btn.disabled) return;
     if (!canAct()) return notReadyToast();
     const to = btn.dataset.move;
-    const from = MTG.findZone(game, Number(btn.dataset.iid));
-    const card = act(() => MTG.moveTo(game, Number(btn.dataset.iid), to));
+    const iid = Number(btn.dataset.iid);
+    const from = MTG.findZone(game, iid);
+    const handIndex = game.hand.findIndex((c) => c.iid === iid);
+    const handBefore = game.hand.length;
+    const card = act(() => MTG.moveTo(game, iid, to));
     if (!card) return;
-    if (from === 'hand') releaseDrawAnchor();
+    if (from === 'hand') {
+      if (to === 'top' || to === 'bottom') {
+        // ライブラリーの上／下へ移したとき（ブレインストームなど）は、ドローボタンを動かさない
+        if (drawAnchor == null) drawAnchor = handBefore;
+        if (handIndex < drawAnchor) {
+          drawAnchor -= 1;
+          anchorGaps += 1;
+        }
+      } else {
+        releaseDrawAnchor();
+      }
+    }
     highlight = card.iid;
     hidePreview();
     renderGame();

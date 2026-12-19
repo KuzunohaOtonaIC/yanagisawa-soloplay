@@ -57,40 +57,40 @@ Sideboard
       nameEn: 'Yanagisawa Curse Telling College', // 英語のみ（業務用）での表示名
       name: '柳澤流呪術唱専',
       text: `
-4 Ancient Tomb
+4 Herald of Amity
 1 Atraxa, Grand Unifier
 4 Brainstorm
-3 Chrome Mox
-1 City of Traitors
-1 Cruel Reality
-1 Curse of Death's Hold
-4 Curse of Misfortunes
-4 Flooded Strand
 4 Force of Will
-4 Herald of Amity
-1 Island
-4 Lotus Petal
-1 Marsh Flats
-1 One with the Multiverse
-4 Overwhelming Splendor
-1 Plains
-1 Raffine's Tower
-1 Raph & Mikey, Troublemakers
-1 Scrubland
-4 Show and Tell
-4 Sink into Stupor
-1 Snow-Covered Island
 4 Stock Up
+4 Show and Tell
+4 Overwhelming Splendor
+4 Curse of Misfortunes
+1 Curse of Death's Hold
+2 Cruel Reality
+1 One with the Multiverse
+4 Lotus Petal
+2 Chrome Mox
+4 Ancient Tomb
+1 City of Traitors
+1 Raffine's Tower
+4 Flooded Strand
+2 Marsh Flats
+1 Undercity Sewers
+2 Island
+1 Plains
 1 Tundra
+1 Scrubland
+3 Sink into Stupor
 
 SIDEBOARD:
 4 Chalice of the Void
-1 Curse of Exhaustion
-2 Disruptor Flute
-2 Engineered Explosives
 4 Rest in Peace
-1 Sanctum Prelate
+2 Disruptor Flute
 1 The Stone Brain
+1 Engineered Explosives
+1 Curse of Exhaustion
+1 Curse of Death's Hold
+1 Massacre
 `,
       // 組み込みサイドプラン（誰が開いても最初から入っている）。例：
       // { name: 'vsホガーク', in: [{ count: 2, name: 'Rest in Peace' }], out: [{ count: 2, name: 'Defense Grid' }] }

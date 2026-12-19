@@ -750,3 +750,6 @@ html, body, #hand, #hand * { overflow-anchor: none; }
 
 /* スマホ：長押しで並べ替えるとき、文字選択や長押しメニューを出さない */
 .battlefield .slot { -webkit-touch-callout: none; -webkit-user-select: none; user-select: none; }
+
+/* 手札から抜けたカードの場所（ドローボタンの位置を保つための見えない枠） */
+.hand-gap { visibility: hidden; }
