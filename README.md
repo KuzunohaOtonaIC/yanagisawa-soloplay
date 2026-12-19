@@ -40,4 +40,10 @@ MTG の一人回し用 Web アプリです。ビルドもサーバーも不要�
 npm test
 ```
 
+ブラウザでの確認（Playwright が必要。手元で動かすときは最初に `npm i -D playwright` と `npx playwright install chromium`）：
+
+```bash
+npm run test:e2e
+```
+
 実装計画と進捗は [PLAN.md](PLAN.md) を参照してください。

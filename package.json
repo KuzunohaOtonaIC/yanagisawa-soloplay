@@ -5,6 +5,7 @@
   "description": "柳澤流ソロプレイツール（MTG 一人回し用 Web アプリ）",
   "scripts": {
     "test": "node --test tests/*.test.js",
+    "test:e2e": "node --test --test-concurrency=1 tests/e2e/*.e2e.js",
     "serve": "python3 -m http.server 8000"
   }
 }

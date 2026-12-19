@@ -26,7 +26,9 @@ MTG の一人回し（ゴールドフィッシュ）用の静的 Web アプリ�
 ## テスト
 
 - 単体テスト：`npm test`（node:test。新しい純粋な処理にはテストを足す）
-- 画面の確認は Playwright（Chromium は導入済み）で `file:///.../index.html` を開いて行う
+- ブラウザでの確認：`npm run test:e2e`（`tests/e2e/*.e2e.js`、Playwright。約25秒）
+  - Scryfall には接続しない（カード名は英語・画像なし）。共通の下準備は `tests/e2e/helpers.js`
+  - 画面や操作を変えたら、ここにテストを足す／直す。確認用の台本は作業用の場所ではなくここに置く（作業環境が入れ替わると消えるため）
 
 ## 公開
 
