@@ -830,12 +830,12 @@
     if (!game) return;
     if (!canAct()) return notReadyToast();
     const before = snapshot();
-    const handBefore = game.hand.length;
     const card = MTG.nextTurn(game);
     history.push(before);
-    if (card && drawAnchor == null) drawAnchor = handBefore;
+    releaseDrawAnchor(); // 新しいターン：ドローボタンを手札の一番右へ戻す（空けておいた場所も詰める）
     highlight = card ? card.iid : null;
     renderGame();
+    revealHandEnd();
     showToast(card ? t('toast.nextTurnDrew', { turn: game.turn, name: nameOf(card) })
       : t('toast.nextTurnEmpty', { turn: game.turn }));
   }

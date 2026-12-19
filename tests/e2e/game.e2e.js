@@ -142,6 +142,23 @@ test('ドローボタン：連続ドロー中も、ライブラリーの上／�
   await ctx.close();
 });
 
+test('ドローボタン：「次のターンへ」を押すと、手札の一番右へ戻る（空けておいた場所も詰める）', async () => {
+  const { ctx, page, errors } = await openApp(browser);
+  await startGame(page, 'preset:jujutsu-shosen');
+  for (let i = 0; i < 2; i++) await page.click('#draw-btn');
+  const h = await iids(page, '#hand .card');
+  await page.click(`#hand button[data-move="top"][data-iid="${h[0]}"]`);
+  assert.equal(await handLayout(page), 'cccccc_Dcc');
+  await page.click('#next-turn-btn');
+  assert.equal(await handLayout(page), 'cccccccccD'); // 7＋2−1＋1＝9枚。次のターンで引いたカードも左に入る
+  await page.click('#draw-btn'); await page.click('#draw-btn');
+  assert.equal(await handLayout(page), 'cccccccccDcc'); // そこからまた連続で引くとボタンは動かない
+  await page.click('#undo-btn'); await page.click('#undo-btn'); await page.click('#undo-btn');
+  assert.equal(await handLayout(page), 'cccccc_Dcc'); // 元に戻すと次のターン前の並びに
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('元に戻す：いろいろな操作のあと、初手まで全部さかのぼれる', async () => {
   const { ctx, page, errors } = await openApp(browser);
   await startGame(page);
