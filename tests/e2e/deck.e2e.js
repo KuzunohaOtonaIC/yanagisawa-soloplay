@@ -48,6 +48,8 @@ test('txt ファイルから読み込むと、ファイル名がデッキ名に�
   fs.writeFileSync(file, '\uFEFF4 Brainstorm\r\n56 Island\r\n\r\nSIDEBOARD:\r\n2 Hydroblast\r\n');
   const { ctx, page, errors } = await openApp(browser);
   await page.setInputFiles('#file-input', file);
+  // ファイルの読み込みは少し後で終わるので待つ
+  await page.waitForFunction(() => document.getElementById('deck-name').value !== '', null, { timeout: 5000 });
   assert.equal(await page.inputValue('#deck-name'), '青単テスト');
   assert.match(await selected(page), /青単テスト（60枚）/);
   assert.deepEqual(errors, []);

@@ -159,6 +159,22 @@ test('ドローボタン：「次のターンへ」を押すと、手札の一�
   await ctx.close();
 });
 
+test('動いたカードの演出は直後の1回だけ（場のカードをタップしても、引いたカードが跳ねない）', async () => {
+  const { ctx, page, errors } = await openApp(browser);
+  await startGame(page);
+  await page.click('#hand .card >> nth=0');
+  await page.click('#draw-btn');
+  const drawn = await page.$eval('#hand .card.is-new', (c) => c.dataset.iid);
+  assert.ok(await page.$eval('#hand .card.is-new', (c) => c.getAnimations().length > 0)); // 引いた直後は演出あり
+  await page.waitForTimeout(800);
+  await page.hover('#hand .card >> nth=2');
+  await page.click('#battlefield .card >> nth=0');
+  assert.equal(await page.$eval('#hand .card.is-new', (c) => c.dataset.iid), drawn); // 金色の枠は残る
+  assert.equal(await page.$eval('#hand .card.is-new', (c) => c.getAnimations().length), 0); // 跳ねない
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('元に戻す：いろいろな操作のあと、初手まで全部さかのぼれる', async () => {
   const { ctx, page, errors } = await openApp(browser);
   await startGame(page);

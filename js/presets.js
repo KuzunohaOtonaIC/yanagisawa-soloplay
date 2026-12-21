@@ -71,12 +71,12 @@ Sideboard
 4 Lotus Petal
 2 Chrome Mox
 4 Ancient Tomb
-1 City of Traitors
+3 City of Traitors
 1 Raffine's Tower
 4 Flooded Strand
-2 Marsh Flats
+1 Marsh Flats
 1 Undercity Sewers
-2 Island
+1 Island
 1 Plains
 1 Tundra
 1 Scrubland

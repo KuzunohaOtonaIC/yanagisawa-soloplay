@@ -516,6 +516,8 @@
   let history = [];
   /** 直前に動いたカード（目立たせる） */
   let highlight = null;
+  /** 直前に動いたカードの「飛び込む演出」をまだ見せていないか。演出は動いた直後の描画の1回だけ（描き直すたびに跳ねないように） */
+  let popPending = false;
   /**
    * ドローボタンの位置：続けて引いている間は動かさない。
    * 値は「ボタンより左にある手札の枚数」。null なら手札の一番右。
@@ -603,7 +605,7 @@
       node.classList.add('selected');
       node.append(h('span', { className: 'order-badge' }, t('hand.bottomBadge', { n: order + 1 })));
     }
-    if (card.iid === highlight) node.classList.add('is-new');
+    if (card.iid === highlight) node.classList.add('is-new', ...(popPending ? ['pop'] : []));
 
     const actions = acting && !bottomMode
       ? h('div', { className: 'slot-actions' }, libraryButtons(card))
@@ -624,7 +626,7 @@
     fillCard(tile, card, info);
     if (card.counters) tile.append(h('span', { className: 'counter-badge', title: t('battlefield.counters', { n: card.counters }) }, card.counters));
     if (canHover) tile.title += '\n' + t('battlefield.counterHint');
-    if (card.iid === highlight) tile.classList.add('is-new');
+    if (card.iid === highlight) tile.classList.add('is-new', ...(popPending ? ['pop'] : []));
 
     const slot = h('div', { className: 'slot' + (card.tapped ? ' tapped' : ''), draggable: true },
       h('div', { className: 'slot-card' }, tile),
@@ -752,6 +754,7 @@
     el.library.classList.toggle('locked', !acting);
     el.undoBtn.disabled = history.length === 0;
     if (match) renderSideboardZone();
+    popPending = false; // 演出は1回だけ
   }
 
   /** 手札の最後（加わったカードとドローボタン）が見えるよう、手札の枠を一番下までスクロール */
@@ -822,6 +825,7 @@
     if (!card) return showToast(t('toast.libraryEmpty'));
     if (drawAnchor == null) drawAnchor = handBefore;
     highlight = card.iid;
+    popPending = true;
     renderGame();
     showToast(t('toast.drew', { name: nameOf(card) }));
   }
@@ -834,6 +838,7 @@
     history.push(before);
     releaseDrawAnchor(); // 新しいターン：ドローボタンを手札の一番右へ戻す（空けておいた場所も詰める）
     highlight = card ? card.iid : null;
+    popPending = true;
     renderGame();
     revealHandEnd();
     showToast(card ? t('toast.nextTurnDrew', { turn: game.turn, name: nameOf(card) })
@@ -881,6 +886,7 @@
     if (!card) return;
     releaseDrawAnchor();
     highlight = card.iid;
+    popPending = true;
     renderGame();
   }
 
@@ -1052,6 +1058,7 @@
       }
     }
     highlight = card.iid;
+    popPending = true;
     hidePreview();
     renderGame();
     if (to === 'hand') revealHandEnd();
@@ -1068,6 +1075,7 @@
     const card = act(() => MTG.tutor(game, Number(btn.dataset.iid)));
     if (!card) return;
     highlight = card.iid;
+    popPending = true;
     hidePreview();
     renderGame();
     el.library.scrollTop = 0; // 並びが変わったので一番上（次に引くカード）を見せる
@@ -1267,6 +1275,7 @@
       const card = target && act(() => MTG.moveTo(game, target.iid, 'hand'));
       if (!card) return;
       highlight = card.iid;
+      popPending = true;
       hidePreview();
       renderGame();
       revealHandEnd();

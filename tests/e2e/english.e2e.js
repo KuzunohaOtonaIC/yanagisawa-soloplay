@@ -40,10 +40,10 @@ test('英語のみ（業務用）：どの画面にも日本語が残らず、�
   assert.deepEqual(await japaneseLeft(page), []);
   await page.click('#start-btn');
   await page.click('#side-list .sb-card[data-name="Rest in Peace"]');
-  await page.click('#sb-main .sb-card[data-name="Island"]');
-  await page.click('#sb-main .sb-card[data-name="Island"]'); // 枚数のルール違反の表示も
+  await page.click('#sb-main .sb-card[data-name="Flooded Strand"]');
+  await page.click('#sb-main .sb-card[data-name="Flooded Strand"]'); // 枚数のルール違反の表示も（メイン59・サイド17）
   assert.deepEqual(await japaneseLeft(page), []);
-  await page.click('#side-list .sb-card[data-name="Island"]');
+  await page.click('#side-list .sb-card[data-name="Flooded Strand"]');
   await page.click('#sb-start-btn');
   await page.click('#mulligan-btn');
   assert.deepEqual(await japaneseLeft(page), []);

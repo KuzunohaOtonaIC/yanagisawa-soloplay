@@ -378,13 +378,14 @@ button.card {
 .card.clickable { transition: transform .12s, box-shadow .12s; }
 .card.clickable:hover { transform: translateY(-4px); box-shadow: 0 6px 12px rgba(0, 0, 0, .45); border-color: #f3d27a; }
 .card.clickable:focus-visible { outline: 3px solid #f3d27a; outline-offset: 2px; }
-.card.is-new { animation: card-in .6s ease-out; border-color: #f3d27a; }
+.card.is-new { border-color: #f3d27a; }
+.card.is-new.pop { animation: card-in .6s ease-out; } /* 動いた直後の1回だけ */
 @keyframes card-in {
   from { transform: translateY(-10px) scale(1.04); box-shadow: 0 0 0 4px rgba(243, 210, 122, .8); }
   to { transform: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .card.is-new { animation: none; }
+  .card.is-new.pop { animation: none; }
   .card.clickable:hover { transform: none; }
 }
 
