@@ -161,8 +161,10 @@
     return { status: 'saved', deck, parsed };
   }
 
-  function savedSummary(deck) {
-    return t('editor.saved', { name: deck.name, main: countCards(deck.main), side: countCards(deck.side) });
+  function savedSummary(deck, parsed) {
+    const text = t('editor.saved', { name: deck.name, main: countCards(deck.main), side: countCards(deck.side) });
+    // 空行でサイドボードを見分けたときは知らせる（読み違いに気づけるように）
+    return parsed && parsed.sideByBlankLine ? text + t('editor.sideByBlankLine') : text;
   }
 
   function errorLines(parsed, prefix = '') {
@@ -186,9 +188,9 @@
 
     renderDeckSelect(result.deck.id);
     if (result.parsed.errors.length) {
-      showMessage('warn', savedSummary(result.deck) + t('editor.ignoredLines'), errorLines(result.parsed));
+      showMessage('warn', savedSummary(result.deck, result.parsed) + t('editor.ignoredLines'), errorLines(result.parsed));
     } else {
-      showMessage('ok', savedSummary(result.deck));
+      showMessage('ok', savedSummary(result.deck, result.parsed));
     }
   }
 
@@ -237,7 +239,7 @@
       if (result.status === 'cancelled') continue;
 
       lastDeck = result.deck;
-      okLines.push(savedSummary(result.deck));
+      okLines.push(savedSummary(result.deck, result.parsed));
       warnLines.push(...errorLines(result.parsed, `${file.name} `).map((l) => l + t('editor.ignored')));
       if (files.length === 1) {
         el.deckName.value = name;

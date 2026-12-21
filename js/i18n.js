@@ -31,6 +31,7 @@
     'editor.clear': { ja: 'クリア', en: 'Clear' },
     'editor.confirmOverwrite': { ja: '「{name}」はすでに保存されています。上書きしますか？', en: '"{name}" already exists. Overwrite it?' },
     'editor.saved': { ja: '「{name}」を保存しました（メイン {main}枚 / サイド {side}枚）。', en: 'Saved "{name}" (main {main} / side {side}).' },
+    'editor.sideByBlankLine': { ja: '（「SIDEBOARD:」の行がないため、空行のあとをサイドボードとして読み込みました）', en: ' (No "SIDEBOARD:" line, so the cards after the blank line were read as the sideboard.)' },
     'editor.parseLine': { ja: '{line}行目: {text}', en: 'Line {line}: {text}' },
     'editor.needName': { ja: 'デッキ名を入力してください。', en: 'Please enter a deck name.' },
     'editor.noCards': { ja: 'メインデッキのカードが読み取れませんでした。「4 Ancient Tomb」の形式で入力してください。', en: 'No main deck cards could be read. Use the format "4 Ancient Tomb".' },

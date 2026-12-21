@@ -42,6 +42,19 @@ test('貼り付けたデッキを保存・選択・削除できる（読めな�
   await ctx.close();
 });
 
+test('「SIDEBOARD:」の行がなく空行で区切ったリストは、空行のあとをサイドボードとして読み込み、そのことを知らせる', async () => {
+  const { ctx, page, errors } = await openApp(browser);
+  await page.fill('#deck-name', 'MTGO形式');
+  await page.fill('#deck-text', '4 Brainstorm\n56 Island\n\n3 Pyroblast\n2 Hydroblast');
+  await page.click('#save-btn');
+  const msg = await page.textContent('#parse-message');
+  assert.match(msg, /メイン 60枚 \/ サイド 5枚/);
+  assert.match(msg, /空行のあとをサイドボード/);
+  assert.match(await page.textContent('#deck-detail'), /Pyroblast/);
+  assert.deepEqual(errors, []);
+  await ctx.close();
+});
+
 test('txt ファイルから読み込むと、ファイル名がデッキ名になる', async () => {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'deck-'));
   const file = path.join(dir, '青単テスト.txt');

@@ -42,15 +42,39 @@
    * @param {string} text
    * @returns {{main: {count:number,name:string}[], side: {count:number,name:string}[], errors: {line:number,text:string}[]}}
    */
+  /**
+   * サイドボードの見分け方
+   * ・「SIDEBOARD:」などの行があれば、その行より後がサイドボード（空行は無視）
+   * ・その行がなく、カードのかたまりが空行で区切られてちょうど2つなら、2つ目がサイドボード（MTGO の書き出しの形）
+   * ・かたまりが3つ以上なら全部メイン（種類ごとに空行で分けたリストを、サイドボードと読み違えないように）
+   */
   function parseDeckList(text) {
     const main = new Map();
     const side = new Map();
     const errors = [];
-    let target = main;
+    const lines = String(text || '').split(/\r?\n/);
+    const isSkipped = (line) => !line || line.startsWith('//') || line.startsWith('#');
 
-    String(text || '').split(/\r?\n/).forEach((raw, index) => {
+    // 「SIDEBOARD:」の行がないとき、空行で区切られたカードのかたまりを数える
+    const hasHeader = lines.some((raw) => SIDEBOARD_RE.test(raw.trim()));
+    const blockOf = new Map(); // 行番号 -> かたまりの番号
+    let blocks = 0;
+    if (!hasHeader) {
+      let inBlock = false;
+      lines.forEach((raw, index) => {
+        const line = raw.trim();
+        if (!line) { inBlock = false; return; }
+        if (isSkipped(line) || MAIN_RE.test(line)) return;
+        if (!inBlock) { blocks += 1; inBlock = true; }
+        blockOf.set(index, blocks);
+      });
+    }
+    const sideByBlankLine = !hasHeader && blocks === 2;
+
+    let target = main;
+    lines.forEach((raw, index) => {
       const line = raw.trim();
-      if (!line || line.startsWith('//') || line.startsWith('#')) return;
+      if (isSkipped(line)) return;
       if (SIDEBOARD_RE.test(line)) { target = side; return; }
       if (MAIN_RE.test(line)) { target = main; return; }
 
@@ -65,10 +89,10 @@
         errors.push({ line: index + 1, text: raw });
         return;
       }
-      addCard(target, name, count);
+      addCard(sideByBlankLine && blockOf.get(index) === 2 ? side : target, name, count);
     });
 
-    return { main: [...main.values()], side: [...side.values()], errors };
+    return { main: [...main.values()], side: [...side.values()], errors, sideByBlankLine };
   }
 
   function countCards(list) {
